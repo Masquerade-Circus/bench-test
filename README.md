@@ -29,10 +29,7 @@ To accomplish this task it will save a history based on the current git head id,
 You can get this library as a [Node.js](https://nodejs.org/en/) module available through the [npm registry](https://www.npmjs.com/):
 
 ```bash
-// With npm
-$ npm install buffalo-test --save
-// With yarn
-$ yarn add buffalo-test
+npm install buffalo-test
 ```
 
 # Use 
@@ -52,12 +49,33 @@ suite("suite only", () => {
 });
 ```
 
-To run the benchmarks just run from your terminal: 
-```bash
-$ buffalo-test
+To run the benchmarks with the local installation, add a `bench` script to
+your project's `package.json`:
+
+```json
+{
+  "scripts": {
+    "bench": "buffalo-test"
+  }
+}
 ```
 
-It will show somthing like: 
+Then run:
+
+```bash
+npm run bench
+```
+
+If you prefer to run the CLI directly, install it globally with npm and run it
+from your project directory. Keep the local dependency for benchmark files
+that import `buffalo-test`.
+
+```bash
+npm install --global buffalo-test
+buffalo-test
+```
+
+The output will look like this:
 ```bash
 
     Compare: regex vs string
@@ -82,14 +100,31 @@ Buffalo-test provides the same hooks as mocha, `before()`, `after()`, `beforeEac
 
 Also `beforeCycle()` and `afterCycle()` can be used to run code before and after the benchmark cycle.
 
+All six hooks accept either `hook(callback)` or `hook(description, callback)`.
+If a hook fails, the reporter includes its description in the failure details.
+
+```javascript
+before("prepare the dataset", () => {
+  // Set up data for the suite.
+});
+```
+
 ## Tests 
 Although buffalo-test is not a test-runner, you can run tests using `expect.js` or another library to check in each cycle that the benchmark is good.
 
 Failed benchmarks, errors or test non cycle will be showed in the terminal as mocha does.
 
+Declare `benchmark("optimize parser")` inside a suite or comparison to mark it
+as pending. The reporter lists it without running it or recording measurements.
+
 ## Exclusive tests and inclusive tests
 
 As with mocha, you can run `only` benchmarks by appending `.only()` or skip them by appending `.skip()` to the desired suite. 
+
+In CI, use `npm run bench -- --forbid-only --forbid-pending` to
+reject focused groups and benchmarks declared without a callback. The CLI
+checks all loaded declarations before running hooks or updating history, even
+if a group would not run. `.skip()` by itself does not declare a pending benchmark.
 
 # Comand-line usage
 
@@ -110,6 +145,8 @@ Options:
   -T, --tag-date-format <format>  Date format for the date tag (default: "YYYY-MM-DD")
   --file-name <file-name>         File to be used by the file repository (default: "bench/.buffalo-test.json")
   --require                       Files to require before tests
+  --forbid-only                   Fail if a suite or comparison uses .only()
+  --forbid-pending                Fail if a benchmark is declared without a callback
   -h, --help                      Display help for command
 
 Available reporters:
@@ -119,13 +156,13 @@ Available repositories:
  - file
 ```
 
+Use `npm run bench -- --tag date` to group benchmark runs by UTC date
+(`YYYY-MM-DD` by default). A new run on the same date replaces the previous
+entry for that date. Entries for other dates remain in the history.
+
 # Roadmap
 
-- Allow hook description
-- Allow to write pending tests
 - Add --bail option
-- Add --forbid-only option
-- Add --forbid-pending option
 - Implement option to load config from package.json or file
 - Add init command
 - Add create command

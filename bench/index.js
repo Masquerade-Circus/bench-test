@@ -1,4 +1,4 @@
-const expect = require("expect");
+const { expect } = require("expect");
 let { compare, suite, benchmark, after, before, beforeEach, afterEach } = require("../lib");
 
 compare.only("regex vs string", () => {

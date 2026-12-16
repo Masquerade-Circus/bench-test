@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "type": "commonjs",
   "engines": {
-    "node": ">=12.x.x"
+    "node": ">=22.13.0"
   },
   "bin": {
     "buffalo-test": "./bin/cli.js"
@@ -42,21 +42,21 @@
     "karma"
   ],
   "dependencies": {
-    "buffalo-bench": "^1.0.3",
+    "buffalo-bench": "^3.0.0",
     "colors": "^1.4.0",
-    "commander": "^8.3.0",
-    "dayjs": "^1.10.7",
-    "fast-glob": "^3.2.7",
-    "figures": "^3.2.0",
-    "fs-extra": "^10.0.0",
-    "terminal-kit": "^2.2.3",
-    "yargs": "^17.2.1"
+    "commander": "^15.1.0",
+    "dayjs": "^1.11.23",
+    "fast-glob": "^3.3.3",
+    "figures": "^6.1.0",
+    "fs-extra": "^11.4.1",
+    "terminal-kit": "^3.1.4",
+    "yargs": "^18.2.1"
   },
   "devDependencies": {
     "babel-eslint": "^10.1.0",
-    "eslint": "^8.3.0",
-    "eslint-plugin-sonarjs": "^0.10.0",
-    "expect": "^27.3.1",
-    "prettier": "^2.4.1"
+    "eslint": "^10.17.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "expect": "^30.5.2",
+    "prettier": "^3.10.3"
   }
 }

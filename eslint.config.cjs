@@ -1,6 +1,6 @@
-{
-  "plugins": ["sonarjs"],
-  "extends": ["plugin:sonarjs/recommended"],
+const sonarjs = require("eslint-plugin-sonarjs");
+
+module.exports = [sonarjs.configs.recommended, {
   "rules": {
     "array-bracket-spacing": 2,
     "brace-style": 2,
@@ -40,7 +40,6 @@
         "SwitchCase": 1
       }
     ],
-    "valid-jsdoc": 2,
     "no-var": "error",
     "no-undef": 2,
     "no-unused-vars": "warn",
@@ -60,19 +59,12 @@
     "max-len": ["error", 220],
     "max-statements-per-line": ["error", { "max": 3 }]
   },
-  "env": {
-    "shared-node-browser": true,
-    "browser": true,
-    "node": true,
-    "es6": true
-  },
-  "parserOptions": {
-    "ecmaVersion": 9,
-    "sourceType": "module",
-    "ecmaFeatures": {
-      "jsx": true,
-      "modules": true
+  languageOptions: {
+    sourceType: "commonjs",
+    globals: {
+      console: "readonly",
+      process: "readonly",
+      setTimeout: "readonly"
     }
-  },
-  "parser": "babel-eslint"
-}
+  }
+}];

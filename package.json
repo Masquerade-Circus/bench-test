@@ -11,7 +11,9 @@
   },
   "main": "lib/index.js",
   "scripts": {
-    "buffalo-test": "./bin/cli.js"
+    "buffalo-test": "./bin/cli.js",
+    "release": "release-it",
+    "release-test": "release-it --dry-run"
   },
   "repository": "git@github.com:Masquerade-Circus/bench-test.git",
   "author": "Masquerade <christian@masquerade-circus.net>",
@@ -57,6 +59,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-sonarjs": "^4.2.3",
     "expect": "^30.5.2",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "release-it": "^20.2.1"
   }
 }

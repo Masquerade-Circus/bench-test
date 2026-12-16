@@ -155,3 +155,20 @@ test("roadmap: strict flags accept ordinary benchmarks", () => {
   expect(result.status, result.output).toBe(0);
   expect(result.output).toContain("active-hook-ran");
 }, 15_000);
+
+test.each([true, false])("comparison headline with a failing candidate: %s", (fails) => {
+  const result = runCli({
+    source: `compare("mixed rates", () => {
+      benchmark("first", () => 42);
+      benchmark("second", () => { ${fails ? 'throw new Error("synthetic candidate failure");' : "return 43;"} });
+    });`,
+  });
+  expect(result.status, result.output).toBe(fails ? 1 : 0);
+  if (fails) {
+    expect(result.output).toContain("synthetic candidate failure");
+    expect(result.output).not.toContain("was fastest by");
+  } else {
+    expect(result.output).toContain("was fastest by");
+    expect(result.output).not.toContain("Infinity");
+  }
+}, 15_000);
